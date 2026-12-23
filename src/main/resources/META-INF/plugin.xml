@@ -1,9 +1,9 @@
 <idea-plugin>
     <id>com.guodong.android.stuido.deviceiplabels</id>
     <name>Android Device IP Labels</name>
-    <version>1.0.0</version>
+    <version>1.0.1</version>
     <vendor>guodongAndroid</vendor>
-    <description>Shows the connected device IP address and TCP port instead of the hardware serial number in the Android Studio device selector.</description>
+    <description>Shows the connected device IP address and TCP port instead of the hardware serial number in the Android Studio device selector and Device Explorer.</description>
 
     <depends>com.intellij.modules.platform</depends>
     <depends>org.jetbrains.android</depends>

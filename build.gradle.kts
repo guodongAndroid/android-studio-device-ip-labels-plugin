@@ -3,7 +3,7 @@ plugins {
 }
 
 group = "com.guodong.android.stuido"
-version = "1.0.0"
+version = "1.0.1"
 
 val androidStudioHome = providers.gradleProperty("androidStudioHome")
     .orElse("D:/JetBrainsToolbox/Android Studio")

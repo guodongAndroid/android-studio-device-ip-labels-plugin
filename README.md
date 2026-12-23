@@ -4,14 +4,23 @@ Android Device IP Labels 是一个 Android Studio 插件，用于在设备选择
 
 ## 界面预览
 
+### 设备选择器
+
 | 插件启用前 | 插件启用后 |
 | :---: | :---: |
 | ![插件启用前的设备选择器](imgs/device-selector-before.png) | ![插件启用后的设备选择器](imgs/device-selector-after.png) |
+
+### Device Explorer
+
+| 插件启用前 | 插件启用后 |
+| :---: | :---: |
+| ![插件启用前的 Device Explorer](imgs/device-explorer-before.png) | ![插件启用后的 Device Explorer](imgs/device-explorer-after.png) |
 
 ## 功能
 
 - 在 Android Studio 顶部的当前设备标签中显示设备 IP 和端口。
 - 在设备选择弹窗中显示设备 IP 和端口。
+- 在 Device Explorer 的设备列表中显示设备 IP 和端口。
 - 支持 `192.168.1.100:5555` 形式的 ADB TCP/IP 设备地址。
 - USB 连接设备保持 Android Studio 默认标签。
 - 支持 Android Studio 设备选择菜单中的嵌套菜单。
@@ -24,7 +33,7 @@ Pixel 8 [192.168.1.100:5555]
 
 ## 兼容性
 
-- 插件版本：`1.0.0`
+- 插件版本：`1.0.1`
 - 插件 ID：`com.guodong.android.stuido.deviceiplabels`
 - 当前构建版本：Android Studio `2026.2.3`
 - Android Studio 构建号：`262.10968.63`
@@ -34,7 +43,7 @@ Pixel 8 [192.168.1.100:5555]
 
 ## 安装
 
-1. 下载 `studio-device-ip-labels-plugin-1.0.0.jar`。
+1. 下载 `studio-device-ip-labels-plugin-1.0.1.jar`。
 2. 打开 Android Studio。
 3. 进入 `Settings` > `Plugins`。
 4. 点击插件页面顶部的齿轮按钮。
@@ -87,7 +96,7 @@ androidStudioHome=/path/to/Android Studio
 构建产物：
 
 ```text
-build/libs/studio-device-ip-labels-plugin-1.0.0.jar
+build/libs/studio-device-ip-labels-plugin-1.0.1.jar
 ```
 
 ## 项目结构
@@ -95,6 +104,7 @@ build/libs/studio-device-ip-labels-plugin-1.0.0.jar
 ```text
 .
 ├── src/main/java/com/guodong/android/stuido/deviceip
+│   ├── DeviceExplorerDeviceNameRenderer.java
 │   ├── DeviceIpComboBoxAction.java
 │   └── DeviceIpPluginInstaller.java
 ├── src/main/resources/META-INF/plugin.xml
@@ -106,9 +116,25 @@ build/libs/studio-device-ip-labels-plugin-1.0.0.jar
 
 ## 实现说明
 
-插件在项目启动后替换 Android Studio 的设备选择器动作，并代理原设备选择器的更新、弹窗和动作执行逻辑。对于序列号符合 IPv4 或 `IPv4:端口` 格式的设备，插件会保留完整地址并更新设备标签。
+插件在项目启动后替换 Android Studio 的设备选择器动作，并代理原设备选择器的更新、弹窗和动作执行逻辑。插件还会在 Device Explorer 工具窗口加载时替换设备名称渲染器。对于序列号符合 IPv4 或 `IPv4:端口` 格式的设备，插件会保留完整地址并更新设备标签。
 
 插件使用 Android Studio 内部 API，相关实现可能随 Android Studio 版本变化而需要调整。
+
+## 变更记录
+
+### 1.0.1
+
+- 新增 Device Explorer 设备列表中的 IP 地址和端口显示。
+- Device Explorer 中的 TCP/IP 设备标签保留图标、连接状态和 Android 版本信息。
+- 更新插件描述和文档。
+
+### 1.0.0
+
+- 首次发布。
+- 在 Android Studio 顶部的当前设备标签中显示设备 IP 和端口。
+- 在设备选择弹窗及嵌套菜单中显示设备 IP 和端口。
+- 支持 `192.168.1.100:5555` 形式的 ADB TCP/IP 设备地址。
+- USB 连接设备保持 Android Studio 默认标签。
 
 ## 许可证
 
