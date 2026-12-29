@@ -43,7 +43,10 @@ final class DeviceExplorerDeviceNameRenderer extends ColoredListCellRenderer<Dev
 
     private void renderDeviceWithAddress(DeviceHandle device, String deviceAddress) {
         DeviceProperties properties = device.getState().getProperties();
-        String title = properties.getTitle();
+        String title = DeviceAddressFormatter.collapseRepeatedAddressLabels(
+                properties.getTitle(),
+                deviceAddress
+        );
         setIcon(properties.getIcon());
         append(title, SimpleTextAttributes.REGULAR_ATTRIBUTES);
 
@@ -63,7 +66,12 @@ final class DeviceExplorerDeviceNameRenderer extends ColoredListCellRenderer<Dev
             );
         }
 
-        append(" [" + deviceAddress + "]", SimpleTextAttributes.GRAYED_BOLD_ATTRIBUTES);
+        if (!DeviceAddressFormatter.containsAddressLabel(title, deviceAddress)) {
+            append(
+                    " " + DeviceAddressFormatter.formatAddressLabel(deviceAddress),
+                    SimpleTextAttributes.GRAYED_BOLD_ATTRIBUTES
+            );
+        }
 
         AndroidVersion androidVersion = properties.getAndroidVersion();
         if (androidVersion != null) {

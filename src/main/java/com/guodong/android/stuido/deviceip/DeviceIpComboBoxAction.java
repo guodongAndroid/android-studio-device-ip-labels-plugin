@@ -100,20 +100,20 @@ public final class DeviceIpComboBoxAction extends ComboBoxAction {
             return originalText;
         }
 
-        String disambiguator = device.getDisambiguator();
-        if (originalText != null && !originalText.isBlank()) {
-            if (disambiguator != null && !disambiguator.isBlank()
-                    && originalText.contains(disambiguator)) {
-                return originalText.replace(disambiguator, deviceAddress);
-            }
-            return originalText + " [" + deviceAddress + "]";
+        String label = originalText;
+        if (label == null || label.isBlank()) {
+            label = device.getName();
         }
-
-        String name = device.getName();
-        if (name == null || name.isBlank()) {
+        if (label == null || label.isBlank()) {
             return originalText;
         }
-        return name + " [" + deviceAddress + "]";
+
+        String disambiguator = device.getDisambiguator();
+        if (disambiguator != null && !disambiguator.isBlank() && label.contains(disambiguator)) {
+            label = label.replace(disambiguator, deviceAddress);
+        }
+
+        return DeviceAddressFormatter.format(label, deviceAddress);
     }
 
     private static String getDeviceAddress(DeploymentTargetDevice device) {

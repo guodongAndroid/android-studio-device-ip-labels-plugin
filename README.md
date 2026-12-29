@@ -33,7 +33,7 @@ Pixel 8 [192.168.1.100:5555]
 
 ## 兼容性
 
-- 插件版本：`1.0.1`
+- 插件版本：`1.0.2`
 - 插件 ID：`com.guodong.android.stuido.deviceiplabels`
 - 当前构建版本：Android Studio `2026.2.3`
 - Android Studio 构建号：`262.10968.63`
@@ -43,7 +43,7 @@ Pixel 8 [192.168.1.100:5555]
 
 ## 安装
 
-1. 下载 `studio-device-ip-labels-plugin-1.0.1.jar`。
+1. 下载 `studio-device-ip-labels-plugin-1.0.2.jar`。
 2. 打开 Android Studio。
 3. 进入 `Settings` > `Plugins`。
 4. 点击插件页面顶部的齿轮按钮。
@@ -96,7 +96,7 @@ androidStudioHome=/path/to/Android Studio
 构建产物：
 
 ```text
-build/libs/studio-device-ip-labels-plugin-1.0.1.jar
+build/libs/studio-device-ip-labels-plugin-1.0.2.jar
 ```
 
 ## 项目结构
@@ -121,6 +121,12 @@ build/libs/studio-device-ip-labels-plugin-1.0.1.jar
 插件使用 Android Studio 内部 API，相关实现可能随 Android Studio 版本变化而需要调整。
 
 ## 变更记录
+
+### 1.0.2
+
+- 修复设备选择器刷新时重复追加 IP 和端口的问题。
+- 自动去重已存在的历史重复地址标签。
+- Device Explorer 同步使用相同的地址去重逻辑。
 
 ### 1.0.1
 
