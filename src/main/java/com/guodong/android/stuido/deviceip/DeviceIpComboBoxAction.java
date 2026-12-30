@@ -1,6 +1,5 @@
 package com.guodong.android.stuido.deviceip;
 
-import com.android.ddmlib.IDevice;
 import com.android.tools.idea.run.deployment.selector.DeploymentTarget;
 import com.android.tools.idea.run.deployment.selector.DeploymentTargetDevice;
 import com.android.tools.idea.run.deployment.selector.DevicesSelectedService;
@@ -117,16 +116,7 @@ public final class DeviceIpComboBoxAction extends ComboBoxAction {
     }
 
     private static String getDeviceAddress(DeploymentTargetDevice device) {
-        IDevice ddmlibDevice = device.getDdmlibDevice();
-        if (ddmlibDevice == null) {
-            return null;
-        }
-
-        String serialNumber = ddmlibDevice.getSerialNumber();
-        if (serialNumber == null || !serialNumber.matches("\\d{1,3}(\\.\\d{1,3}){3}(:\\d+)?")) {
-            return null;
-        }
-        return serialNumber;
+        return DeviceAddressFormatter.getDeviceAddress(device.getDdmlibDevice());
     }
 
     private final class DeviceIpAction extends AnAction {

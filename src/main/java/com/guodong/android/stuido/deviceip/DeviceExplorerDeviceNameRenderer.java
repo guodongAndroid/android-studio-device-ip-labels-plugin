@@ -83,17 +83,26 @@ final class DeviceExplorerDeviceNameRenderer extends ColoredListCellRenderer<Dev
     }
 
     static String getDeviceAddress(DeviceHandle device) {
+        try {
+            String identifierAddress = DeviceAddressFormatter.findDeviceAddress(
+                    device.getId().getIdentifier()
+            );
+            if (identifierAddress != null) {
+                return identifierAddress;
+            }
+        } catch (RuntimeException ignored) {
+            // Fall through to the connected device serial number.
+        }
+
         ConnectedDevice connectedDevice = device.getState().getConnectedDevice();
         if (connectedDevice == null) {
             return null;
         }
 
         try {
-            String serialNumber = ConnectedDeviceKt.getSerialNumber(connectedDevice);
-            if (serialNumber == null || !serialNumber.matches("\\d{1,3}(\\.\\d{1,3}){3}(:\\d+)?")) {
-                return null;
-            }
-            return serialNumber;
+            return DeviceAddressFormatter.findDeviceAddress(
+                    ConnectedDeviceKt.getSerialNumber(connectedDevice)
+            );
         } catch (RuntimeException ignored) {
             return null;
         }

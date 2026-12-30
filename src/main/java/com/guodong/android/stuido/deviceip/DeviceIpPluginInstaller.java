@@ -1,5 +1,6 @@
 package com.guodong.android.stuido.deviceip;
 
+import com.android.sdklib.deviceprovisioner.DeviceHandle;
 import com.android.tools.idea.device.explorer.DeviceExplorerToolWindowFactory;
 import com.intellij.openapi.actionSystem.ActionManager;
 import com.intellij.openapi.actionSystem.AnAction;
@@ -24,12 +25,16 @@ import javax.swing.JComboBox;
  */
 public final class DeviceIpPluginInstaller implements StartupActivity.DumbAware {
     private static final String DEVICE_SELECTOR_ACTION_ID = "DeviceAndSnapshotComboBox";
+    private static final String SELECT_MULTIPLE_DEVICES_ACTION_ID = "SelectMultipleDevices";
     private static final String DEVICE_EXPLORER_RENDERER_CLASS =
             "com.android.tools.idea.device.explorer.ui.DeviceExplorerViewImpl$DeviceNameRenderer";
+    private static final String DEVICE_EXPLORER_RENDERER_INSTALLED =
+            DeviceIpPluginInstaller.class.getName() + ".deviceExplorerRendererInstalled";
 
     @Override
     public void runActivity(Project project) {
         installDeviceSelector(project);
+        installSelectMultipleDevicesAction();
         installDeviceExplorerRenderer(project);
     }
 
@@ -41,6 +46,18 @@ public final class DeviceIpPluginInstaller implements StartupActivity.DumbAware 
             actionManager.replaceAction(
                     DEVICE_SELECTOR_ACTION_ID,
                     new DeviceIpComboBoxAction((ComboBoxAction) currentAction)
+            );
+        }
+    }
+
+    private void installSelectMultipleDevicesAction() {
+        ActionManager actionManager = ActionManager.getInstance();
+        AnAction currentAction = actionManager.getAction(SELECT_MULTIPLE_DEVICES_ACTION_ID);
+        if (currentAction != null
+                && !(currentAction instanceof DeviceIpSelectMultipleDevicesAction)) {
+            actionManager.replaceAction(
+                    SELECT_MULTIPLE_DEVICES_ACTION_ID,
+                    new DeviceIpSelectMultipleDevicesAction(currentAction)
             );
         }
     }
@@ -102,11 +119,8 @@ public final class DeviceIpPluginInstaller implements StartupActivity.DumbAware 
     }
 
     private static void replaceDeviceExplorerRenderer(Component component) {
-        if (component instanceof JComboBox<?> comboBox) {
-            Object renderer = comboBox.getRenderer();
-            if (renderer != null && DEVICE_EXPLORER_RENDERER_CLASS.equals(renderer.getClass().getName())) {
-                replaceRenderer(comboBox);
-            }
+        if (component instanceof JComboBox<?> comboBox && isDeviceExplorerComboBox(comboBox)) {
+            installRenderer(comboBox);
         }
 
         if (component instanceof Container container) {
@@ -114,6 +128,41 @@ public final class DeviceIpPluginInstaller implements StartupActivity.DumbAware 
                 replaceDeviceExplorerRenderer(child);
             }
         }
+    }
+
+    private static boolean isDeviceExplorerComboBox(JComboBox<?> comboBox) {
+        Object renderer = comboBox.getRenderer();
+        if (renderer != null
+                && DEVICE_EXPLORER_RENDERER_CLASS.equals(renderer.getClass().getName())) {
+            return true;
+        }
+        if (renderer instanceof DeviceExplorerDeviceNameRenderer) {
+            return true;
+        }
+
+        for (int index = 0; index < comboBox.getItemCount(); index++) {
+            if (comboBox.getItemAt(index) instanceof DeviceHandle) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private static void installRenderer(JComboBox<?> comboBox) {
+        if (Boolean.TRUE.equals(comboBox.getClientProperty(DEVICE_EXPLORER_RENDERER_INSTALLED))) {
+            if (!(comboBox.getRenderer() instanceof DeviceExplorerDeviceNameRenderer)) {
+                replaceRenderer(comboBox);
+            }
+            return;
+        }
+
+        comboBox.putClientProperty(DEVICE_EXPLORER_RENDERER_INSTALLED, Boolean.TRUE);
+        comboBox.addPropertyChangeListener("renderer", event -> {
+            if (!(event.getNewValue() instanceof DeviceExplorerDeviceNameRenderer)) {
+                replaceRenderer(comboBox);
+            }
+        });
+        replaceRenderer(comboBox);
     }
 
     @SuppressWarnings({"rawtypes", "unchecked"})

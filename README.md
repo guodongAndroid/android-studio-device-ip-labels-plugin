@@ -20,6 +20,7 @@ Android Device IP Labels 是一个 Android Studio 插件，用于在设备选择
 
 - 在 Android Studio 顶部的当前设备标签中显示设备 IP 和端口。
 - 在设备选择弹窗中显示设备 IP 和端口。
+- 在 `Select Multiple Devices` 窗口的 `Device` 列后追加 `[IP:Port]`。
 - 在 Device Explorer 的设备列表中显示设备 IP 和端口。
 - 支持 `192.168.1.100:5555` 形式的 ADB TCP/IP 设备地址。
 - USB 连接设备保持 Android Studio 默认标签。
@@ -33,7 +34,7 @@ Pixel 8 [192.168.1.100:5555]
 
 ## 兼容性
 
-- 插件版本：`1.0.2`
+- 插件版本：`1.0.3`
 - 插件 ID：`com.guodong.android.stuido.deviceiplabels`
 - 当前构建版本：Android Studio `2026.2.3`
 - Android Studio 构建号：`262.10968.63`
@@ -43,7 +44,7 @@ Pixel 8 [192.168.1.100:5555]
 
 ## 安装
 
-1. 下载 `studio-device-ip-labels-plugin-1.0.2.jar`。
+1. 下载 `studio-device-ip-labels-plugin-1.0.3.jar`。
 2. 打开 Android Studio。
 3. 进入 `Settings` > `Plugins`。
 4. 点击插件页面顶部的齿轮按钮。
@@ -96,7 +97,7 @@ androidStudioHome=/path/to/Android Studio
 构建产物：
 
 ```text
-build/libs/studio-device-ip-labels-plugin-1.0.2.jar
+build/libs/studio-device-ip-labels-plugin-1.0.3.jar
 ```
 
 ## 项目结构
@@ -106,6 +107,8 @@ build/libs/studio-device-ip-labels-plugin-1.0.2.jar
 ├── src/main/java/com/guodong/android/stuido/deviceip
 │   ├── DeviceExplorerDeviceNameRenderer.java
 │   ├── DeviceIpComboBoxAction.java
+│   ├── DeviceIpSelectMultipleDevicesAction.java
+│   ├── SelectMultipleDevicesTableAdapter.java
 │   └── DeviceIpPluginInstaller.java
 ├── src/main/resources/META-INF/plugin.xml
 ├── build.gradle.kts
@@ -116,11 +119,17 @@ build/libs/studio-device-ip-labels-plugin-1.0.2.jar
 
 ## 实现说明
 
-插件在项目启动后替换 Android Studio 的设备选择器动作，并代理原设备选择器的更新、弹窗和动作执行逻辑。插件还会在 Device Explorer 工具窗口加载时替换设备名称渲染器。对于序列号符合 IPv4 或 `IPv4:端口` 格式的设备，插件会保留完整地址并更新设备标签。
+插件在项目启动后替换 Android Studio 的设备选择器动作，并代理原设备选择器的更新、弹窗和动作执行逻辑。多设备选择动作会打开原设备选择对话框，并在显示前替换 `Device` 列的渲染器，在设备名后追加 `[IP:Port]`。插件还会在 Device Explorer 工具窗口加载时替换设备名称渲染器。对于序列号符合 IPv4 或 `IPv4:端口` 格式的设备，插件会保留完整地址并更新设备标签。
 
 插件使用 Android Studio 内部 API，相关实现可能随 Android Studio 版本变化而需要调整。
 
 ## 变更记录
+
+### 1.0.3
+
+- 新增 `Select Multiple Devices` 窗口适配。
+- 在 TCP/IP 设备的 `Device` 列后追加 `[IP:Port]`。
+- 修复 Device Explorer 在网络设备上退回显示硬件序列号的问题。
 
 ### 1.0.2
 
